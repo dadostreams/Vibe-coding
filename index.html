@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11120f" />
+    <title>Fateforge — PoE 2 Build Randomizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <main>
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Fateforge home">
+          <span class="brand-mark">✦</span>
+          <span>FATEFORGE</span>
+        </a>
+        <span class="edition">PATH OF EXILE 2</span>
+        <a class="ninja-link" href="https://poe.ninja/poe2/builds" target="_blank" rel="noreferrer">Browse builds <span>↗</span></a>
+      </nav>
+
+      <section class="hero" id="top">
+        <p class="eyebrow"><span></span> Character randomizer</p>
+        <h1>Let fate choose<br /><em>your next exile.</em></h1>
+        <p class="intro">A clean way to find your next Path of Exile 2 challenge. Roll an ascendancy and a focused skill package, then make it yours.</p>
+      </section>
+
+      <section class="forge" aria-labelledby="forge-title">
+        <div class="forge-head">
+          <div>
+            <p class="section-label">THE FORGE</p>
+            <h2 id="forge-title">What will you become?</h2>
+          </div>
+          <div class="roll-count" aria-live="polite"><span id="rollNumber">001</span> / Fate drawn</div>
+        </div>
+
+        <div class="controls">
+          <label class="select-wrap">
+            <span>Starting class</span>
+            <select id="classFilter" aria-label="Starting class">
+              <option value="any">Any class</option>
+            </select>
+          </label>
+          <label class="select-wrap">
+            <span>Style</span>
+            <select id="styleFilter" aria-label="Build style">
+              <option value="guided">Keep it coherent</option>
+              <option value="wild">Unfiltered chaos</option>
+            </select>
+          </label>
+          <button class="roll-button" id="rollButton" type="button">
+            <span class="dice">✦</span> Roll my build
+          </button>
+        </div>
+
+        <div class="result-card" id="resultCard" aria-live="polite">
+          <div class="result-topline">
+            <span>YOUR DESTINY</span>
+            <span class="result-id" id="resultId">SEED · 0001</span>
+          </div>
+          <div class="result-main">
+            <div class="ascendancy-block">
+              <p class="result-label">ASCENDANCY</p>
+              <div class="crest" id="crest" aria-hidden="true">✦</div>
+              <h3 id="ascendancyName">Stormweaver</h3>
+              <p class="class-name" id="className">Sorceress</p>
+              <p class="ascendancy-note" id="ascendancyNote">A master of elemental storms and wild mana.</p>
+            </div>
+            <div class="skills-block">
+              <div class="skills-head">
+                <p class="result-label">SKILL PACKAGE</p>
+                <span>4 gems</span>
+              </div>
+              <ol id="skillsList" class="skills-list"></ol>
+            </div>
+          </div>
+          <div class="build-details">
+            <section class="detail-block" aria-labelledby="support-gems-title">
+              <div class="detail-head"><p class="result-label" id="support-gems-title">RECOMMENDED SUPPORT GEMS</p><span>Match your skills</span></div>
+              <ul id="supportGemsList" class="support-gems-list"></ul>
+            </section>
+            <section class="detail-block" aria-labelledby="passive-tree-title">
+              <div class="detail-head"><p class="result-label" id="passive-tree-title">PASSIVE TREE PRIORITIES</p><span id="passivePointCount">0 points</span></div>
+              <ol id="passiveTreeList" class="passive-tree-list"></ol>
+            </section>
+          </div>
+          <div class="result-footer">
+            <p id="flavourText">The storm answers only to those willing to stand beneath it.</p>
+            <a class="inspiration-button" id="inspirationLink" href="https://poe.ninja/poe2/builds" target="_blank" rel="noreferrer"><span>↗</span> View inspiration</a>
+            <button class="copy-button" id="copyButton" type="button"><span>□</span> Copy roll</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-it-works" aria-label="How it works">
+        <div><span>01</span><p><strong>Roll.</strong> Pick a class or leave your fate completely open.</p></div>
+        <div><span>02</span><p><strong>Commit.</strong> Your ascendancy and four core skills are set.</p></div>
+        <div><span>03</span><p><strong>Conquer.</strong> Fill in the rest and see how far it takes you.</p></div>
+      </section>
+
+      <footer>
+        <p>Inspired by current community builds on <a href="https://poe.ninja/poe2/builds" target="_blank" rel="noreferrer">poe.ninja</a>. For inspiration, not a build guide.</p>
+        <p>FATEFORGE <span>·</span> 2026</p>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
